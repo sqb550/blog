@@ -3,7 +3,7 @@ title: "计网学习笔记(四)：网络层"
 date: "2026-12-16T02:20:30+08:00"
 description: "从访问博客的例子出发，介绍IP地址、子网划分、ARP和IP数据报的转发过程，梳理路由选择协议以及IPv6、NAT等技术。"
 series: "计算机网络原理学习笔记"
-draft: true
+draft: false
 categories:
   - "计算机网络"
 tags:
