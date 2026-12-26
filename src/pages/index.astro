@@ -15,6 +15,11 @@ const tagCount = new Set(posts.flatMap((post) => post.data.tags || [])).size;
 const recentPosts = posts.slice(0, 10);
 const hasPosts = postCount > 0;
 const homeHero = heroConfig.home;
+const covers = import.meta.glob<{ src: string }>(
+  '../assets/home-covers/*.{jpg,jpeg,png,webp,avif}',
+  { eager: true, import: 'default' },
+);
+const slides = Object.keys(covers).sort().map(path => covers[path].src);
 const webSiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -304,6 +309,7 @@ function formatWordCount(count: number) {
     text={homeHero.text}
     subtitle={homeHero.subtitle}
     backgroundImage={homeHero.backgroundImage}
+    slides={slides}
     interactive={true}
   />
 
